@@ -41,6 +41,24 @@ function love.draw()
 end
 ```
 
+To play the animation once per click, replace the animation assignment in
+`love.load` with these lines:
+
+```lua
+animation = anim8.newAnimation(g('1-8', 1), 0.1, 'pauseAtEnd')
+animation:pauseAtStart()
+```
+
+Keep calling `animation:update(dt)` in `love.update`. Start or replay the
+animation from its first frame in the mouse callback:
+
+```lua
+function love.mousepressed()
+  animation:gotoFrame(1)
+  animation:resume()
+end
+```
+
 You can see a more elaborated example in the [demo branch](https://github.com/kikito/anim8/tree/demo).
 
 That demo transforms this spritesheet:
